@@ -1,0 +1,53 @@
+name: bookora
+
+services:
+  app:
+    image: yiisoftware/yii2-php:8.4-fpm-nginx
+    container_name: bookora-app
+    working_dir: /app
+    extra_hosts:
+      - "bookora.local:host-gateway"
+    volumes:
+      - ./src:/app
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    ports:
+      - "8080:80"
+      - "80:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+      - DB_NAME=${MYSQL_DATABASE}
+      - DB_USER=${MYSQL_USER}
+      - DB_PASSWORD=${MYSQL_PASSWORD}
+    networks:
+      - bookora-network
+
+  mysql:
+    image: mysql:8.4
+    container_name: bookora-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - bookora_mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - bookora-network
+
+volumes:
+  bookora_mysql_data:
+
+networks:
+  bookora-network:
+    driver: bridge

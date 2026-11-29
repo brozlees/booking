@@ -1,0 +1,22 @@
+# Docker secrets
+/.env
+
+# Yii2 vendor и runtime
+/src/vendor/
+/src/runtime/
+/src/web/assets/
+
+# Node
+/node_modules/
+/src/node_modules/
+
+# Логи
+*.log
+/src/*.log
+
+# IDE и OS
+/.idea/
+/.vscode/
+*.swp
+.DS_Store
+Thumbs.db
