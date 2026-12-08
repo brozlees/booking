@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use yii\db\Migration;
 
@@ -16,7 +16,7 @@ class m261124_000002_create_building_table extends Migration
             'created_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
-        $this->addForeignKey('fk-building-object', '{{%building}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-building-object', '{{%building}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->createIndex('idx-building-object', '{{%building}}', 'object_id');
         $this->createIndex('idx-building-active', '{{%building}}', 'is_active');
     }

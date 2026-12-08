@@ -33,7 +33,7 @@ class m261208_094730_create_booking_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-booking-object', '{{%booking}}', 'object_id', '{{%object}}', 'id', 'RESTRICT', 'CASCADE');
+        $this->addForeignKey('fk-booking-object', '{{%booking}}', 'object_id', '{{%bookable_object}}', 'id', 'RESTRICT', 'CASCADE');
         $this->addForeignKey('fk-booking-client', '{{%booking}}', 'client_id', '{{%client}}', 'id', 'RESTRICT', 'CASCADE');
         $this->addForeignKey('fk-booking-user', '{{%booking}}', 'user_id', '{{%user}}', 'id', 'SET NULL', 'CASCADE');
 

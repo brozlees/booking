@@ -21,7 +21,7 @@ class m261208_093527_create_page_category_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-page_category-object', '{{%page_category}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-page_category-object', '{{%page_category}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-page_category-parent', '{{%page_category}}', 'parent_id', '{{%page_category}}', 'id', 'SET NULL', 'CASCADE');
         $this->createIndex('idx-page_category-object', '{{%page_category}}', 'object_id');
         $this->createIndex('uniq-page_category-slug', '{{%page_category}}', ['object_id', 'slug'], true);

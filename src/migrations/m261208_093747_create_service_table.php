@@ -27,7 +27,7 @@ class m261208_093747_create_service_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-service-object', '{{%service}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-service-object', '{{%service}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-service-category', '{{%service}}', 'service_category_id', '{{%service_category}}', 'id', 'SET NULL', 'CASCADE');
         $this->createIndex('idx-service-object', '{{%service}}', 'object_id');
         $this->createIndex('idx-service-category', '{{%service}}', 'service_category_id');

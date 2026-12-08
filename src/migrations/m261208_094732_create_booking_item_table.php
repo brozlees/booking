@@ -24,7 +24,7 @@ class m261208_094732_create_booking_item_table extends Migration
         ]);
 
         $this->addForeignKey('fk-booking_item-booking', '{{%booking_item}}', 'booking_id', '{{%booking}}', 'id', 'CASCADE', 'CASCADE');
-        $this->addForeignKey('fk-booking_item-model', '{{%booking_item}}', 'model_id', '{{%model}}', 'id', 'RESTRICT', 'CASCADE');
+        $this->addForeignKey('fk-booking_item-model', '{{%booking_item}}', 'model_id', '{{%bookable_model}}', 'id', 'RESTRICT', 'CASCADE');
 
         $this->createIndex('idx-booking_item-booking', '{{%booking_item}}', 'booking_id');
         $this->createIndex('idx-booking_item-model_dates', '{{%booking_item}}', ['model_id', 'date_from', 'date_to']);

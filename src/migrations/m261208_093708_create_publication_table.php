@@ -28,7 +28,7 @@ class m261208_093708_create_publication_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-publication-object', '{{%publication}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-publication-object', '{{%publication}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-publication-page', '{{%publication}}', 'page_id', '{{%page}}', 'id', 'SET NULL', 'CASCADE');
         $this->addForeignKey('fk-publication-category', '{{%publication}}', 'page_category_id', '{{%page_category}}', 'id', 'SET NULL', 'CASCADE');
 

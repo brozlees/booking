@@ -24,7 +24,7 @@ class m261208_091642_create_promotion_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-promotion-object', '{{%promotion}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-promotion-object', '{{%promotion}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-promotion-category', '{{%promotion}}', 'category_id', '{{%category}}', 'id', 'SET NULL', 'CASCADE');
         $this->createIndex('idx-promotion-object', '{{%promotion}}', 'object_id');
         $this->createIndex('idx-promotion-dates', '{{%promotion}}', ['date_from', 'date_to']);

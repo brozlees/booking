@@ -21,7 +21,7 @@ class m261208_091622_create_period_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-period-model', '{{%period}}', 'model_id', '{{%model}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-period-model', '{{%period}}', 'model_id', '{{%bookable_model}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-period-season', '{{%period}}', 'season_id', '{{%season}}', 'id', 'SET NULL', 'CASCADE');
         $this->createIndex('idx-period-model', '{{%period}}', 'model_id');
         $this->createIndex('idx-period-season', '{{%period}}', 'season_id');

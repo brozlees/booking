@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use yii\db\Migration;
 
@@ -17,7 +17,7 @@ class m261124_000003_create_category_table extends Migration
             'created_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
-        $this->addForeignKey('fk-category-object', '{{%category}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-category-object', '{{%category}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-category-parent', '{{%category}}', 'parent_id', '{{%category}}', 'id', 'SET NULL', 'CASCADE');
         $this->createIndex('idx-category-object', '{{%category}}', 'object_id');
         $this->createIndex('idx-category-type', '{{%category}}', 'type');

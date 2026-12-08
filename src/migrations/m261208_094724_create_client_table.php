@@ -26,7 +26,7 @@ class m261208_094724_create_client_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-client-object', '{{%client}}', 'object_id', '{{%object}}', 'id', 'SET NULL', 'CASCADE');
+        $this->addForeignKey('fk-client-object', '{{%client}}', 'object_id', '{{%bookable_object}}', 'id', 'SET NULL', 'CASCADE');
         $this->addForeignKey('fk-client-user', '{{%client}}', 'user_id', '{{%user}}', 'id', 'SET NULL', 'CASCADE');
         $this->createIndex('idx-client-object', '{{%client}}', 'object_id');
         $this->createIndex('idx-client-phone', '{{%client}}', 'phone');

@@ -17,7 +17,7 @@ class m261208_091727_create_model_option_table extends Migration
             'created_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-model_option-model', '{{%model_option}}', 'model_id', '{{%model}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-model_option-model', '{{%model_option}}', 'model_id', '{{%bookable_model}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-model_option-option', '{{%model_option}}', 'option_id', '{{%option}}', 'id', 'CASCADE', 'CASCADE');
         $this->createIndex('uniq-model_option', '{{%model_option}}', ['model_id', 'option_id'], true);
     }

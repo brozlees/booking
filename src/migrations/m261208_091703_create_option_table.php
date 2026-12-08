@@ -22,7 +22,7 @@ class m261208_091703_create_option_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-option-object', '{{%option}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-option-object', '{{%option}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->createIndex('idx-option-object', '{{%option}}', 'object_id');
         $this->createIndex('idx-option-active', '{{%option}}', 'is_active');
     }

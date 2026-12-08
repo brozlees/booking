@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 use yii\db\Migration;
 
@@ -6,7 +6,7 @@ class m261124_000001_create_object_table extends Migration
 {
     public function safeUp()
     {
-        $this->createTable('{{%object}}', [
+        $this->createTable('{{%bookable_object}}', [
             'id' => $this->primaryKey(),
             'name' => $this->string(255)->notNull(),
             'type' => $this->string(30)->notNull()->defaultValue('hotel'),
@@ -17,12 +17,12 @@ class m261124_000001_create_object_table extends Migration
             'created_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP'),
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
-        $this->createIndex('idx-object-type', '{{%object}}', 'type');
-        $this->createIndex('idx-object-active', '{{%object}}', 'is_active');
+        $this->createIndex('idx-object-type', '{{%bookable_object}}', 'type');
+        $this->createIndex('idx-object-active', '{{%bookable_object}}', 'is_active');
     }
 
     public function safeDown()
     {
-        $this->dropTable('{{%object}}');
+        $this->dropTable('{{%bookable_object}}');
     }
 }

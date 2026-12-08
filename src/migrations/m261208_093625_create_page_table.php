@@ -30,7 +30,7 @@ class m261208_093625_create_page_table extends Migration
             'updated_at' => $this->timestamp()->defaultExpression('CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP'),
         ]);
 
-        $this->addForeignKey('fk-page-object', '{{%page}}', 'object_id', '{{%object}}', 'id', 'CASCADE', 'CASCADE');
+        $this->addForeignKey('fk-page-object', '{{%page}}', 'object_id', '{{%bookable_object}}', 'id', 'CASCADE', 'CASCADE');
         $this->addForeignKey('fk-page-category', '{{%page}}', 'page_category_id', '{{%page_category}}', 'id', 'SET NULL', 'CASCADE');
         $this->addForeignKey('fk-page-parent', '{{%page}}', 'parent_id', '{{%page}}', 'id', 'SET NULL', 'CASCADE');
 
